@@ -65,3 +65,5 @@ I added printk statements to _bcm2708_transfer_one_message_irqdriven()_ and _bcm
 * Patch: https://github.com/msperl/linux/pull/1
 * Pull request: https://github.com/raspberrypi/linux/pull/147
 * Vanilla driver: https://github.com/raspberrypi/linux/blob/rpi-3.6.y/drivers/spi/spi-bcm2708.c
+* Upstream >3.8 driver: https://github.com/torvalds/linux/blob/master/drivers/spi/spi-bcm2835.c  
+  BCM2708 is the family name and BCM2835 is the specific CPU.
