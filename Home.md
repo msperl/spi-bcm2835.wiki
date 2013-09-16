@@ -59,6 +59,16 @@ i) If RXR is set read 12 bytes data from SPI_FIFO and if more data to write, wri
 The vanilla driver follows this to the letter. Martin Sperl in his version fills the FIFO until it is full.  
 I added printk statements to _bcm2708_transfer_one_message_irqdriven()_ and _bcm2708_transfer_one_message_irqdriven_irqhandler()_ printing out how many bytes was written to the FIFO. This showed that the buffer can be filled with 110-120 bytes. This gives a tenth the number of interrupts per transfer.
 
+#### Bidirectional mode
+In bidirectional SPI master mode the same SPI standard is implemented except that a single 
+wire is used for the data (MIMO) instead of the two as in standard mode (MISO and MOSI).  
+This is not implemented ([SPI_3WIRE](http://lxr.free-electrons.com/ident?i=SPI_3WIRE)).
+
+#### LoSSI mode
+The SPI hardware has support for something called Low Speed Serial Interface. This is 9-bit SPI in bidirectional mode. There is one caveat however, certain values (commands) triggers a SPI read. This makes this mode only useful for LoSSI slaves like certain LCD Controllers.  
+The Linux SPI subsystem has no support for LoSSI, so it's not implemented.
+
+
 ### References
 
 * Forked source code: https://github.com/msperl/linux/blob/rpi-3.6.y/drivers/spi/spi-bcm2708.c
@@ -67,3 +77,4 @@ I added printk statements to _bcm2708_transfer_one_message_irqdriven()_ and _bcm
 * Vanilla driver: https://github.com/raspberrypi/linux/blob/rpi-3.6.y/drivers/spi/spi-bcm2708.c
 * Upstream >3.8 driver: https://github.com/torvalds/linux/blob/master/drivers/spi/spi-bcm2835.c  
   BCM2708 is the family name and BCM2835 is the specific CPU.
+* http://elinux.org/index.php?title=RPi_SPI
