@@ -5,6 +5,8 @@ In addition to adding DMA it also silences this message
 bcm2708_spi bcm2708_spi.0: master is unqueued, this is deprecated
 ```
 
+Note: DMA can not be used from userspace. [spidev](http://lxr.free-electrons.com/source/drivers/spi/spidev.c) does not support it.
+
 #### Module arguments
 * **mode**  
   2 - dma (default)  
