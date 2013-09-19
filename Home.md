@@ -14,6 +14,8 @@ Note: DMA can not be used from userspace. [spidev](http://lxr.free-electrons.com
   0 - polled  
 * **realtime**  
   Run with realtime priority
+* **debug**  
+  1: Print info from _bcm2708_setup_state()_ about clock divisor etc.
 
 Technical details
 ------------------
