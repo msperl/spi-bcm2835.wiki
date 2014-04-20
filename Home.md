@@ -69,7 +69,7 @@ wire is used for the data (MIMO) instead of the two as in standard mode (MISO an
 This is not implemented ([SPI_3WIRE](http://lxr.free-electrons.com/ident?i=SPI_3WIRE)).
 
 #### LoSSI mode
-The SPI hardware has support for something called Low Speed Serial Interface. This is 9-bit SPI in bidirectional mode. There is one caveat however, certain values (commands) triggers a SPI read. This makes this mode only useful for LoSSI slaves like certain LCD Controllers.  
+The SPI hardware has support for something called Low Speed Serial Interface. This is 9-bit SPI in bidirectional mode. There is one caveat however, certain values (commands) triggers the SPI controller to do a 8 or 24-bit SPI read. This makes this mode only useful for LoSSI slaves like certain LCD Controllers.  
 The Linux SPI subsystem has no support for LoSSI, so it's not implemented.
 
 
