@@ -6,7 +6,7 @@
   * implements as per "BCM2834 ARM Peripherals" this includes
     * recommendations for filling FIFOs (16bytes then 12) as per 10.6.2/Page 158
     * recommendations for CLK to be a power of 2 - as per 10.5 CLK-Register/Page 156
-  * only limited to 2/3 SPI devices - no arbitrary GPIO as CS support
+  * limited to 2/3 SPI devices - no arbitrary GPIO as CS support
 * Bugs:
   * Inverted CS does not work correctly if there are 2 or more devices
 
