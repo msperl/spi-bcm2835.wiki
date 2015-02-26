@@ -13,7 +13,16 @@
 # Typical transfer pattern on the bus
 these have the "gpio-timing-instrumentation" enabled and were run on a RPI2 similar/worse pattern happen on a RPI1
 
+Note also that there are channels:
+* 4 - CAN_INT - the CAN interrupt signaling a message has arrived
+* 5 - D24 - work_run - inside the work-tasklet (potentially sleeping)
+* 8 - D23 - trans_wait - waiting on completion inside of transmit code
+* 9 - D22 - spi_int - inside the SPI interrupt
+* 10 - D18 - mcp-int - inside the interrupt handler of the mcp2515
+* 11 - D17 - mcpcompl - inside one of the mcp2515 completion routines
+
 ## default code
+![spi-bcm2708 without modifications (beside instrumentation)](https://raw.githubusercontent.com/msperl/spi-bcm2835/patch_the_upstream/images/2708-orig.png)
 
 Issues observed:
 * Transfers take 10x as long as necessary (for a 1 byte transfer)
