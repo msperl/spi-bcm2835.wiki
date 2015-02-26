@@ -25,9 +25,25 @@ Note also that there are channels:
 ## default code
 ![spi-bcm2708 without modifications (beside instrumentation)](https://raw.githubusercontent.com/msperl/spi-bcm2835/patch_the_upstream/images/2708-orig.png)
 
+Measurements:
+* time between CAN-interrupt down and inside CAN interrupt handler: 6.16us
+* time between first CAN message scheduled and the workqueue getting woken up: 27.04us
+* time from Workqueue-start to CS-down: 3.64us
+* time from CS-Down to Spi-interrupt: 3.04us
+* time from CS-Down to first bit transferred: 3.96us
+* time taken to transfer the 2 bytes: 2.12us
+* time from last bit sent to spi_interrupt: 1.52us
+* time from last bit sent to workqueue woken up: 5.72us
+* time from workqueue woken to CS-up: 0.72us
+* time from CS-down to CS-up: 12.56us
+* time from Workqueue woken to mcp-completion code called: 1.68us (after 2 more transmits)
+
 Issues observed:
-* Transfers take 10x as long as necessary (for a 1 byte transfer)
-* 3us are typically between CS down and the first byte getting sent
+* Transfers take X times as long as the transfer e.g:
+  * 2.12us data and 12.56us CS down for 2 bytes - that is 16% utilization
+  * 5.56us data and 34.32us CS down for 5 bytes - that is 16% utilization
+* variations are high for these variations - there is lots of "scheduling" jitter...
+* 3us are typically between CS down and the first byte getting sent (but sometimes these are longer)
   * this is mostly due to the fact that the interrupt handler takes so long to start and push data into the fifo
 * also we see lots of WAIT for completions (in the case of multiple transfers for a single transfer like write X then read Y)
 
