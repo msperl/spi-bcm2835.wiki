@@ -7,12 +7,12 @@ Observations on the situation with the current drivers
 
 Things to do
   * [X] import drivers from [rpi-linux-690878e2](https://github.com/raspberrypi/linux/tree/690878e23a8b7a7625514da6d9b005b5c7d178b3)
-  * [X] instrument drivers with debugpins for analysis via a logic-analyzer
-  * [ ] implement loesi/9-bit mode in spi-bcm2835
-    * note: needs a tester with a device!!!
-  * [X] improvement of CS down to TX-delay due to interrupt latencies
+  * [X] instrument drivers with debugpins for analysis via a logic-analyzer (d5b7f99)
+  * [X] implement LoSSI/9-bit mode in spi-bcm2835 (ab3f074)
+    *  [ ] test with a device
+  * [X] improvement of CS down to TX-delay due to interrupt latencies (edc58bd)
   * [ ] improvement of TX/RX to the max amount that the device says it can handle (deviate from the documentation for interrupt-driven)
-  * [ ] span the transfer of bytes in different spi_xfers in interrupt without any wakeup of a thread and the corresponding delays
+  * [ ] span the transfer of bytes in different spi_xfers in interrupt without any wake-up of a thread and the corresponding scheduling delays
   * [ ] fix inverse polarity issues - this may mean also arbitrary CS support and not only CS0/CS1/CS2!
   * [ ] support arbitrary Clock dividers - not only power of 2 as stated in the official documentation
   * [ ] implement DMA transfers for longer chunks (maybe >64 bytes)
