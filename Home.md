@@ -6,11 +6,11 @@ Observations on the situation with the current drivers
   * [spi-bcm2835](spi_bcm2835situation)
 
 Things to do
-  * [ ] import drivers from [rpi-linux-690878e2](https://github.com/raspberrypi/linux/tree/690878e23a8b7a7625514da6d9b005b5c7d178b3)
-  * [ ] instrument drivers with debugpins for analysis via a logic-analyzer
+  * [X] import drivers from [rpi-linux-690878e2](https://github.com/raspberrypi/linux/tree/690878e23a8b7a7625514da6d9b005b5c7d178b3)
+  * [X] instrument drivers with debugpins for analysis via a logic-analyzer
   * [ ] implement loesi/9-bit mode in spi-bcm2835
     * note: needs a tester with a device!!!
-  * [ ] improvement of CS down to TX-delay due to interrupt latencies
+  * [X] improvement of CS down to TX-delay due to interrupt latencies
   * [ ] improvement of TX/RX to the max amount that the device says it can handle (deviate from the documentation for interrupt-driven)
   * [ ] span the transfer of bytes in different spi_xfers in interrupt without any wakeup of a thread and the corresponding delays
   * [ ] fix inverse polarity issues - this may mean also arbitrary CS support and not only CS0/CS1/CS2!
