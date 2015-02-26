@@ -3,7 +3,7 @@
   * "depreciated" API which results in code duplication/unmanaged code
   * separate worker thread/queue without changing RT-priority
   * interrupt handler
-  * supports loSSI/9Bit transfers
+  * supports LoSSI/9Bit transfers
   * implements as per "BCM2834 ARM Peripherals" this includes
     * recommendations for filling FIFOs (16bytes then 12) as per 10.6.2/Page 158
     * recommendations for CLK to be a power of 2 - as per 10.5 CLK-Register/Page 156
