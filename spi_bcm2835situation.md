@@ -57,10 +57,24 @@ Summary:
 * we can remove one interrupt from the equation by filling the FIFO before enabling interrupts
 
 ## Improved startup code prefilling FIFO
+![spi-bcm2835 with schedule fifo immediately (beside instrumentation)](https://raw.githubusercontent.com/msperl/spi-bcm2835/patch_the_upstream/images/2835-fillfifo.png)
+
+Measurements:
+* time between CAN-interrupt down and inside CAN interrupt handler: 8.96us
+* time between first SPI message scheduled and the transmit_one running: 27.64us
+* time from transmit_one-start to CS-down: 3.6us
+* time from CS-Down to first bit transferred: 0.4us
+* time taken to transfer the 2 bytes: 2.12us
+* time from last bit sent to spi_interrupt: 5.28us
+* time from last bit sent to workqueue woken up: 28.24us
+* time from workqueue woken to CS-up: 1.48us
+* time from CS-down to CS-up: 37.52us
+* time from Workqueue woken to mcp-completion code called: 5.6us (after 2 more transmits) (note that the example shows (again) that the workqueue is still running while the completion code runs on a different CPU!)
 
 Issues observed:
-* the "starting" gap has gone away, but it still leaves us with:
-  * Transfer finished and Interrupt handler running
+* the "starting" gap has been minimized and we have one interrupt less to handle
+* but it still leaves us with:
+  * lots of latencies if we transfer more bytes
   * Interrupt-handler waking up the completion and the workqueue resuming its work
 
 ## improved interrupt code for handling multiple transfers as one
