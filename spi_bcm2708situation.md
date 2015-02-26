@@ -47,6 +47,18 @@ Issues observed:
   * this is mostly due to the fact that the interrupt handler takes so long to start and push data into the fifo
 * also we see lots of WAIT for completions (in the case of multiple transfers for a single transfer like write X then read Y)
 
+Summary:
+* scheduling of tasks is a major breaking-point (wakeups)
+* also the scheduling interrupt-latencies are quite high
+* for a single "simple" transfer we have:
+  * 2 interrupts (fill in initially and draining in the end)
+  * 3 task switches:
+    * scheduling process (IRQ or other) to queued thread (transmit_one)
+    * sleeping and waiting for Completion inside transmit_one
+    * waking the transmit_one thread for further processing
+    * often the completion code will wake up another kernel thread (especially when using the synchronous spi interfaces)
+* we can remove one interrupt from the equation by filling the FIFO before enabling interrupts
+
 ## Improved startup code prefilling FIFO
 
 Issues observed:
