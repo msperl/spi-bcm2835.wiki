@@ -15,6 +15,7 @@
 these have the "gpio-timing-instrumentation" enabled and were run on a RPI2 similar/worse pattern happen on a RPI1
 
 ## default code
+![spi-bcm2708 without modifications (beside instrumentation)](https://raw.githubusercontent.com/msperl/spi-bcm2835/patch_the_upstream/images/2708-orig.png)
 
 Issues observed:
 * Transfers take 10x as long as necessary (for a 1 byte transfer)
