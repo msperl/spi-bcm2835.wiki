@@ -12,6 +12,7 @@ Things to do
     *  [ ] test with a device
   * [X] improvement of CS down to TX-delay due to interrupt latencies (edc58bd)
   * [X] improvement of TX/RX to the max amount that the device says it can handle (deviate from the documentation for interrupt-driven) - (acfceb0)
+  * [ ] implement Real Time priorities for spi-cbm2835
   * [ ] span the transfer of bytes in different spi_xfers in interrupt without any wake-up of a thread and the corresponding scheduling delays
   * [ ] fix inverse polarity issues - this may mean also arbitrary CS support and not only CS0/CS1/CS2!
   * [ ] support arbitrary Clock dividers - not only power of 2 as stated in the official documentation
