@@ -77,4 +77,44 @@ Issues observed:
   * lots of latencies if we transfer more bytes
   * Interrupt-handler waking up the completion and the workqueue resuming its work
 
+## Improved startup code prefilling FIFO and polling for 10us
+![spi-bcm2835 with schedule fifo immediately and polling for up to 10us (beside instrumentation)](https://raw.githubusercontent.com/msperl/spi-bcm2835/patch_the_upstream/images/2835-pollforshortperiod-10us.png)
+
+Measurements:
+* time between CAN-interrupt down and inside CAN interrupt handler: 12.68us
+* time between first SPI message scheduled and the transmit_one running: 31.16us
+* time from transmit_one-start to CS-down: 4.6us
+* time from CS-Down to first bit transferred: 0.76us
+* time taken to transfer the 2 bytes: 1.76us (includes the multiple of 2 clock-divider)
+* time from last bit sent to spi_interrupt: Not applicable (except for transfer>10us:)
+* time from last bit sent to workqueue woken up: Not applicable (except for transfer>10us:)
+* time from workqueue woken to CS-up: Not applicable (except for transfer>10us:)
+* time from CS-down to CS-up: 7.2us
+* time from CS-up woken to mcp-completion code called: 4.68us (after 2 more transmits) (note that it is NOT shown in the image shared due to a probe being connected to the wrong pin)
+* total time for the whole transfer (interrupt to last can_callback finishes): 215us
+* first CS-down to last CS-up (3 messages with 7 transfers): 95.0us
+
+Issues observed:
+* we have totally minimized the scheduling overhead
+* we see higher CPU utilization on the spi-workqueue thread than befor
+  * note that this shows now more of those hidden CPU cycles, as the Interrupt invocation times are NEVER accounted for in system statistics and interrupt invocation time (from last bit transmitted to exit of spi-interrupt handler) is about 10.24 us, so that is time that a cpu _is_ working, but it shows up in none of the performance counters!
+* the total time is now within acceptable means
+* there is still the fact that one of the spi-transfers is triggering an interrupt, which introduces a delay of about 31us that is wasted time.
+  * by comparison the time where we essentially release the CPU for other threads is 8.64us (from wait start till interrupt triggering after the last bit transferred)
+* so we can argue for a longer delay that is acceptable for polling.
+
+## Improved startup code prefilling FIFO and polling for 20us
+![spi-bcm2835 with schedule fifo immediately and polling for up to 10us (beside instrumentation)](https://raw.githubusercontent.com/msperl/spi-bcm2835/patch_the_upstream/images/2835-pollforshortperiod.png)
+
+Measurements:
+* total time for the whole transfer (interrupt to last can_callback finishes): 161.8us
+* first CS-down to last CS-up (3 messages with 7 transfers): 81.8us
+
+Issues observed:
+* none - for this use-case the situation is almost perfect.
+* the only thing that may bring down CPU utilization would be:
+ * spi-optimize to reduce on the SPI-message parsing
+ * dma-driven SPI (together with spi-optimize)
+
 ## improved interrupt code for handling multiple transfers as one
+Note that with the above polling code this will NOT show, so we would have to reduce the polling time to 0!!!
